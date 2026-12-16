@@ -1,0 +1,13 @@
+# Build output
+build/
+build-release/
+dist/
+releases/
+
+# IDE and tool leftovers
+.vs/
+.vscode/
+.idea/
+CMakeUserPresets.json
+*.user
+*.log
