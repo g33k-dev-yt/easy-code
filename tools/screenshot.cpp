@@ -34,7 +34,7 @@ int main(int argc, char **argv) {
     QCoreApplication::setOrganizationName(QStringLiteral("Moron Bytes"));
     QCoreApplication::setOrganizationDomain(QStringLiteral("moronbytes.dev"));
     QCoreApplication::setApplicationName(QStringLiteral("Easy-Code-Shot"));
-    QCoreApplication::setApplicationVersion(QStringLiteral("0.1.0"));
+    QCoreApplication::setApplicationVersion(QStringLiteral("0.1.1"));
 
     QApplication app(argc, argv);
     easycode::Theme::apply(app);

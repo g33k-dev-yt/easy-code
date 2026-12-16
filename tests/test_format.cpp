@@ -70,6 +70,8 @@ void TestFormat::commaAndBrackets() {
              QStringLiteral("let b = a[0]\n"));
     QCOMPARE(formatEasyScript(QStringLiteral("rect(1,2,3,4,5)\n")),
              QStringLiteral("rect(1, 2, 3, 4, 5)\n"));
+    QCOMPARE(formatEasyScript(QStringLiteral("if k >= 4 { df = rdf[k] ;dr = rdr[k] }\n")),
+             QStringLiteral("if k >= 4 { df = rdf[k]; dr = rdr[k] }\n"));
 }
 
 void TestFormat::commentsStayWithCode() {

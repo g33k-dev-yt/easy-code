@@ -1,8 +1,8 @@
-; Easy-Code - Windows installer (0.1.0)
+; Easy-Code - Windows installer (0.1.1)
 ; Easy-Code - A Moron Bytes Game Studio Product
 ;
 ; Build from Source\tools after package_windows.bat has filled dist\EasyCode:
-;   "C:\Program Files (x86)\NSIS\makensis.exe" /DEASYCODE_VERSION=0.1.0 easycode.nsi
+;   "C:\Program Files (x86)\NSIS\makensis.exe" /DEASYCODE_VERSION=0.1.1 easycode.nsi
 ;
 ; Installs per user into %LOCALAPPDATA%\Programs\EasyCode, so no administrator
 ; prompt is needed and scripts can live anywhere. All Qt libraries stay next to
@@ -16,7 +16,7 @@ SetCompressor /SOLID lzma
 !include "LogicLib.nsh"
 
 !ifndef EASYCODE_VERSION
-  !define EASYCODE_VERSION "0.1.0"
+  !define EASYCODE_VERSION "0.1.1"
 !endif
 !ifndef EASYCODE_SRC
   !define EASYCODE_SRC "..\dist\EasyCode"

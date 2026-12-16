@@ -128,13 +128,18 @@ void TestLint::listsAgreeWithBravoRuntimeSource() {
     QCOMPARE(QSet<QString>(easyScriptKeywords().begin(), easyScriptKeywords().end()),
              runtimeKeywords);
 
-    // Built-ins: the names[] array in isBuiltinName().
-    const int fnStart = api.indexOf(QStringLiteral("isBuiltinName"));
-    QVERIFY(fnStart >= 0);
-    const int namesStart = api.indexOf(QStringLiteral("names[] = {"), fnStart);
-    const int namesEnd = api.indexOf(QStringLiteral("};"), namesStart);
-    QVERIFY(namesStart >= 0 && namesEnd > namesStart);
-    const QSet<QString> runtimeBuiltins = quotedWords(api.mid(namesStart, namesEnd - namesStart));
+    // Built-ins: the first string of each row of kBuiltins = { ... } in
+    // easyScriptBuiltins() (Bravo 0.1.2 moved isBuiltinName() to this table).
+    const int builtinsStart = api.indexOf(QStringLiteral("kBuiltins = {"));
+    QVERIFY(builtinsStart >= 0);
+    const int builtinsEnd = api.indexOf(QStringLiteral("};"), builtinsStart);
+    QVERIFY(builtinsEnd > builtinsStart);
+    QSet<QString> runtimeBuiltins;
+    {
+        const QRegularExpression re(QStringLiteral("\\{\"([a-z_]+)\""));
+        auto it = re.globalMatch(api.mid(builtinsStart, builtinsEnd - builtinsStart));
+        while (it.hasNext()) runtimeBuiltins.insert(it.next().captured(1));
+    }
     QCOMPARE(QSet<QString>(easyScriptBuiltins().begin(), easyScriptBuiltins().end()),
              runtimeBuiltins);
 
